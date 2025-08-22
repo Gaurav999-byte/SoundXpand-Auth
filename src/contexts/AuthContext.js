@@ -6,7 +6,9 @@ import {
   onAuthStateChanged,
   GoogleAuthProvider,
   GithubAuthProvider,
-  signInWithPopup
+  signInWithPopup,
+  setPersistence,
+  browserLocalPersistence
 } from 'firebase/auth';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase/config';
@@ -23,6 +25,7 @@ export function AuthProvider({ children }) {
 
   // Email/Password Signup
   async function signup(email, password, displayName) {
+    await setPersistence(auth, browserLocalPersistence);
     const result = await createUserWithEmailAndPassword(auth, email, password);
     
     // Store user details in Firestore
@@ -38,7 +41,8 @@ export function AuthProvider({ children }) {
   }
 
   // Email/Password Login
-  function login(email, password) {
+  async function login(email, password) {
+    await setPersistence(auth, browserLocalPersistence);
     return signInWithEmailAndPassword(auth, email, password);
   }
 
@@ -57,6 +61,7 @@ export function AuthProvider({ children }) {
         throw new Error('Invalid provider');
     }
 
+    await setPersistence(auth, browserLocalPersistence);
     const result = await signInWithPopup(auth, authProvider);
     
     // Check if user exists in Firestore, if not create

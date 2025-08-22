@@ -60,20 +60,25 @@ export default function Login() {
     setLoading(false);
   }
 
+  // User-friendly error messages
   const getErrorMessage = (errorCode) => {
     switch (errorCode) {
       case 'auth/user-not-found':
-        return 'No account found with this email';
+        return 'No account found with this email. Please sign up first.';
       case 'auth/wrong-password':
-        return 'Incorrect password';
+        return 'Incorrect password. Please try again.';
       case 'auth/too-many-requests':
-        return 'Too many failed attempts. Try again later';
+        return 'Too many failed attempts. Please wait a moment and try again.';
       case 'auth/popup-closed-by-user':
-        return 'Login was cancelled';
+        return 'Login was cancelled. Please try again.';
       case 'auth/popup-blocked':
-        return 'Popup blocked. Please allow popups for this site';
+        return 'Login popup was blocked by your browser. Please allow popups and try again.';
+      case 'auth/network-request-failed':
+        return 'Network error. Please check your internet connection.';
+      case 'auth/invalid-email':
+        return 'Invalid email address format. Please correct it.';
       default:
-        return 'Login failed. Please try again';
+        return 'Login failed. Please try again or contact support.';
     }
   };
 
@@ -84,7 +89,7 @@ export default function Login() {
         <h2>Welcome Back</h2>
         {error && <div className="error-message">{error}</div>}
         
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <div className="form-group">
             <input
               type="email"
@@ -92,6 +97,7 @@ export default function Login() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              autoComplete="email"
             />
           </div>
           
@@ -102,6 +108,7 @@ export default function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+              autoComplete="current-password"
             />
           </div>
           

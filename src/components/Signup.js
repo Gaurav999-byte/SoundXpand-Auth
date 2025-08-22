@@ -31,7 +31,7 @@ export default function Signup() {
       return false;
     }
     
-    if (displayName.length < 2) {
+    if (displayName.trim().length < 2) {
       setError('Name must be at least 2 characters');
       return false;
     }
@@ -83,20 +83,23 @@ export default function Signup() {
     setLoading(false);
   }
 
+  // Friendly error messages for signup
   const getErrorMessage = (errorCode) => {
     switch (errorCode) {
       case 'auth/email-already-in-use':
-        return 'An account with this email already exists';
+        return 'An account with this email already exists. Please use a different email or sign in.';
       case 'auth/weak-password':
-        return 'Password is too weak';
+        return 'Password is too weak. It must be at least 6 characters.';
       case 'auth/invalid-email':
-        return 'Invalid email address';
+        return 'Invalid email address format. Please enter a valid email.';
       case 'auth/popup-closed-by-user':
-        return 'Login was cancelled';
+        return 'Signup was cancelled. Please try again.';
       case 'auth/popup-blocked':
-        return 'Popup blocked. Please allow popups for this site';
+        return 'Signup popup was blocked by your browser. Please enable popups and try again.';
+      case 'auth/network-request-failed':
+        return 'Network error. Please check your internet connection.';
       default:
-        return 'Account creation failed. Please try again';
+        return 'Account creation failed. Please try again or contact support.';
     }
   };
 
@@ -107,7 +110,7 @@ export default function Signup() {
         <h2>Join the Beat</h2>
         {error && <div className="error-message">{error}</div>}
         
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <div className="form-group">
             <input
               type="text"
@@ -116,6 +119,7 @@ export default function Signup() {
               value={formData.displayName}
               onChange={handleChange}
               required
+              autoComplete="name"
             />
           </div>
           
@@ -127,6 +131,7 @@ export default function Signup() {
               value={formData.email}
               onChange={handleChange}
               required
+              autoComplete="email"
             />
           </div>
           
@@ -138,6 +143,7 @@ export default function Signup() {
               value={formData.password}
               onChange={handleChange}
               required
+              autoComplete="new-password"
             />
           </div>
           
@@ -149,6 +155,7 @@ export default function Signup() {
               value={formData.confirmPassword}
               onChange={handleChange}
               required
+              autoComplete="new-password"
             />
           </div>
           
